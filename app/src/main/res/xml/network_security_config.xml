@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Configuración de seguridad de red — OWASP MASWE-0052
+    =====================================================
+    • debug:   se permiten CAs del sistema Y certificados instalados por el
+               usuario (útil para aceptar el cert autofirmado de XAMPP sin
+               modificar el código).  El tráfico cleartext queda DESHABILITADO
+               incluso en debug; todo debe ir por HTTPS.
+    • release: solo se confía en las CAs del sistema operativo.
+               No se permite cleartext. Certificados de usuario ignorados.
+-->
+<network-security-config>
+
+    <!-- Dominio comodín: aplica a cualquier host que use la app -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Siempre confiar en las CAs del SO -->
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!--
+        Configuración especial SOLO para builds DEBUG.
+        Permite aceptar certificados instalados manualmente por el usuario
+        (p.ej. el cert autofirmado de XAMPP exportado e instalado en el
+        dispositivo/emulador desde Ajustes → Seguridad → Instalar certificado).
+    -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+
+</network-security-config>
